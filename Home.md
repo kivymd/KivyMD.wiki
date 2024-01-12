@@ -5,7 +5,7 @@ Welcome to the KivyMD wiki!
 Useful links
 ------------
 
-* [Official Material Design specification](https://material.io/)
+* [Official Material Design specification](https://m3.material.io/)
 * [Material Design Icons](https://materialdesignicons.com/)
 
 ### KivyMD links
