@@ -10,13 +10,19 @@ Example of minimal app using `MDApp`.
 
 ```python
 from kivy.lang import Builder
+
 from kivymd.app import MDApp
 
-root_kv = """
-BoxLayout:
-    MDRaisedButton:
-        text: "Click me!"
+KV = """
+MDScreen:
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDButton:
+        pos_hint: {"center_x": .5, "center_y": .5}
         on_release: print("Hi!")
+
+        MDButtonText:
+            text: "Click me!"
 """
 
 
@@ -26,11 +32,10 @@ class MainApp(MDApp):
         super().__init__(**kwargs)
 
     def build(self):
-        self.root = Builder.load_string(root_kv)
+        return Builder.load_string(KV)
 
 
-if __name__ == "__main__":
-    MainApp().run()
+MainApp().run()
 ```
 
 ### Changing Theme Manager properties
