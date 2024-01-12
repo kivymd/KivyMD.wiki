@@ -61,6 +61,7 @@ Useful links
 * [SmartTile](Components-SmartTile)
 * [Snackbar](Components-Snackbar)
 * [Slider](Components-Slider)
+* [Progress indicator](Components-Progress-indicator)
 * [Tabs](Components-Tabs)
 * [Tooltips](Components-Tooltips)
 * [Text Field](Components-Text-Field)
