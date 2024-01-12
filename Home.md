@@ -58,7 +58,7 @@ Useful links
 * [Expansion Panel](Components-Expansion-Panel)
 * [List Item with Checkbox](Components-List-Item-with-Checkbox)
 * [Navigation Drawer](Components-Navigation-Drawer)
-* [SmartTileWithStar](Components-SmartTileWithStar)
+* [SmartTile](Components-SmartTile)
 * [Snackbar](Components-Snackbar)
 * [Slider and ProgressBar](Components-Slider-and-ProgressBar)
 * [Tabs](Components-Tabs)
