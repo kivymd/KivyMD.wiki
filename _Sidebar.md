@@ -1,11 +1,6 @@
 [KivyMD Documentation](https://github.com/HeaTTheatR/KivyMD/wiki)
 -----------------------------------------------------------------
 
-### Modules
-
-* [Material App](Modules-Material-App)
-* [Toast](Modules-Toast)
-
 ### Components
 
 * [Navigation bar](Components-Navigation-bar)
