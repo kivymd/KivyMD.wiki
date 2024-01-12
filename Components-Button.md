@@ -1,319 +1,365 @@
-![useranimationcard.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/buttons.gif)
-
 ## Example of using Material Buttons:
 
 ```python
+from kivy.clock import Clock
 from kivy.lang import Builder
-from kivy.factory import Factory
 
 from kivymd.app import MDApp
-
-Builder.load_string(
-    """
-#:import get_color_from_hex kivy.utils.get_color_from_hex
-
-
-<ExampleButtons@MDBoxLayout>:
-    orientation: "vertical"
-    spacing: "10dp"
-
-    MDToolbar:
-        id: toolbar
-        title: app.title
-        md_bg_color: app.theme_cls.primary_color
-        background_palette: "Primary"
-        elevation: 10
-        left_action_items: [["dots-vertical", lambda x: None]]
-
-    ScrollView:
-        pos_hint: {"center_x": .5}
-        bar_width: 0
-
-        MDBoxLayout:
-            adaptive_height: True
-            orientation: "vertical"
-
-            MDBoxLayout:
-                id: box
-                padding: "10dp"
-                adaptive_size: True
-                spacing: "10dp"
-                orientation: "vertical"
-                pos_hint: {"center_x": .5}
-
-                MDBoxLayout:
-                    adaptive_width: True
-                    size_hint_y: None
-                    height: "56dp"
-                    spacing: "10dp"
-                    pos_hint: {"center_x": .5}
-
-                    MDIconButton:
-                        icon: "sd"
-
-                    MDFloatingActionButton:
-                        icon: "plus"
-                        opposite_colors: True
-                        elevation: 8
-                        md_bg_color: 1, 0, 0, 1
-
-                    MDFloatingActionButton:
-                        icon: "check"
-                        opposite_colors: True
-                        elevation: 8
-                        md_bg_color: app.theme_cls.primary_color
-
-                    MDIconButton:
-                        icon: "sd"
-                        theme_text_color: "Custom"
-                        text_color: app.theme_cls.primary_color
-
-                MDFlatButton:
-                    text: "MDFlatButton"
-                    pos_hint: {"center_x": .5}
-
-                MDRaisedButton:
-                    text: "MDRaisedButton"
-                    elevation: 8
-                    opposite_colors: True
-                    pos_hint: {"center_x": .5}
-
-                MDRectangleFlatButton:
-                    text: "MDRectangleFlatButton"
-                    pos_hint: {"center_x": .5}
-
-                MDRectangleFlatIconButton:
-                    text: "MDRectangleFlatIconButton"
-                    icon: "language-python"
-                    pos_hint: {"center_x": .5}
-
-                MDRoundFlatButton:
-                    text: "MDRoundFlatButton"
-                    pos_hint: {"center_x": .5}
-
-                MDRoundFlatIconButton:
-                    text: "MDRoundFlatIconButton"
-                    icon: "language-python"
-                    pos_hint: {"center_x": .5}
-
-                MDFillRoundFlatButton:
-                    text: "MDFillRoundFlatButton"
-                    pos_hint: {"center_x": .5}
-
-                MDFillRoundFlatIconButton:
-                    text: "MDFillRoundFlatIconButton"
-                    icon: "language-python"
-                    pos_hint: {"center_x": .5}
-
-                MDTextButton:
-                    text: "MDTextButton"
-                    pos_hint: {"center_x": .5}
-
-                MDBoxLayout:
-                    orientation: "vertical"
-                    spacing: "10dp"
-                    adaptive_size: True
-                    pos_hint: {"center_x": .5}
-
-                    MDSeparator:
-
-                    Label:
-                        text: "Disabled buttons"
-                        color: app.theme_cls.text_color
-                        font_size: sp(20)
-                        size_hint: None, None
-                        size: self.texture_size
-
-                    MDSeparator:
-
-                ########################################
-                #            DISABLED BUTTONS
-                ########################################
-
-                MDBoxLayout:
-                    adaptive_width: True
-                    size_hint_y: None
-                    height: "56dp"
-                    spacing: "10dp"
-                    pos_hint: {"center_x": .5}
-
-                    MDIconButton:
-                        icon: "sd"
-                        disabled: True
-
-                    MDFloatingActionButton:
-                        icon: "plus"
-                        opposite_colors: True
-                        disabled: True
-
-                    MDFloatingActionButton:
-                        icon: "check"
-                        opposite_colors: True
-                        disabled: True
-
-                    MDIconButton:
-                        icon: "sd"
-                        theme_text_color: "Custom"
-                        disabled: True
-
-                MDFlatButton:
-                    text: "MDFlatButton"
-                    pos_hint: {"center_x": .5}
-                    disabled: True
-
-                MDRaisedButton:
-                    text: "MDRaisedButton"
-                    disabled: True
-                    opposite_colors: True
-                    pos_hint: {"center_x": .5}
-
-                MDRectangleFlatButton:
-                    text: "MDRectangleFlatButton"
-                    pos_hint: {"center_x": .5}
-                    disabled: True
-
-                MDRectangleFlatIconButton:
-                    text: "MDRectangleFlatIconButton"
-                    icon: "language-python"
-                    disabled: True
-                    pos_hint: {"center_x": .5}
-
-                MDRoundFlatButton:
-                    text: "MDRoundFlatButton"
-                    pos_hint: {"center_x": .5}
-                    disabled: True
-
-                MDRoundFlatIconButton:
-                    text: "MDRoundFlatIconButton"
-                    icon: "language-python"
-                    disabled: True
-                    pos_hint: {"center_x": .5}
-
-                MDFillRoundFlatButton:
-                    text: "MDFillRoundFlatButton"
-                    pos_hint: {"center_x": .5}
-                    disabled: True
-
-                MDFillRoundFlatIconButton:
-                    text: "MDFillRoundFlatIconButton"
-                    icon: "language-python"
-                    pos_hint: {"center_x": .5}
-                    disabled: True
-
-                MDTextButton:
-                    text: "MDTextButton"
-                    pos_hint: {"center_x": .5}
-                    disabled: True
-
-                MDBoxLayout:
-                    orientation: "vertical"
-                    spacing: "10dp"
-                    adaptive_size: True
-                    pos_hint: {"center_x": .5}
-
-                    MDSeparator:
-
-                    Label:
-                        text: "Button customization"
-                        color: app.theme_cls.text_color
-                        font_size: "20sp"
-                        size_hint: None, None
-                        size: self.texture_size
-                        pos_hint: {"center_x": .5}
-
-                    MDSeparator:
-
-                    ########################################
-                    #         CUSTOMIZATION BUTTONS
-                    ########################################
-
-                    MDRaisedButton:
-                        text: "MDRaisedButton"
-                        elevation: 8
-                        theme_text_color: "Custom"
-                        text_color: get_color_from_hex("#001975")
-                        md_bg_color: get_color_from_hex("#D40078")
-                        pos_hint: {"center_x": .5}
-
-                    MDRectangleFlatButton:
-                        text: "MDRectangleFlatButton"
-                        pos_hint: {"center_x": .5}
-                        theme_text_color: "Custom"
-                        text_color: get_color_from_hex("#C37C4C")
-
-                    MDRoundFlatButton:
-                        text: "MDRoundFlatButton"
-                        pos_hint: {"center_x": .5}
-                        theme_text_color: "Custom"
-                        text_color: get_color_from_hex("#A23651")
-                        line_color: get_color_from_hex("#366EA1")
-                        line_width: 2
-
-                    MDFillRoundFlatIconButton:
-                        text: "MDFillRoundFlatIconButton"
-                        icon: "language-python"
-                        pos_hint: {"center_x": .5}
-                        theme_text_color: "Custom"
-                        text_color: 1, 1, 0, 1
-                        icon_color: 0, 1, 0, 1
-                        md_bg_color: get_color_from_hex("#552A7D")
-
-                MDBoxLayout:
-                    orientation: "vertical"
-                    spacing: "10dp"
-                    adaptive_size: True
-                    pos_hint: {"center_x": .5}
-
-                    MDSeparator:
-
-                    Label:
-                        text: "MDIconButton customization"
-                        color: app.theme_cls.text_color
-                        font_size: "20sp"
-                        size_hint: None, None
-                        size: self.texture_size
-                        pos_hint: {"center_x": .5}
-
-                    MDSeparator:
-
-                    MDBoxLayout:
-                        spacing: "10dp"
-                        adaptive_size: True
-                        pos_hint: {"center_x": .5, "center_y": .5}
-
-                        MDIconButton:
-                            icon: "language-python"
-                            user_font_size: "15sp"
-
-                        MDIconButton:
-                            icon: "language-python"
-                            user_font_size: "20sp"
-
-                        MDIconButton:
-                            icon: "language-python"
-                            user_font_size: "24sp"
-
-                        MDIconButton:
-                            icon: "language-python"
-                            user_font_size: "36sp"
-
-                        MDIconButton:
-                            icon: "language-python"
-                            user_font_size: "48sp"
-"""
+from kivymd.uix.button import (
+    MDIconButton,
+    MDButton,
+    MDFabButton,
+    MDButtonText,
+    MDButtonIcon,
+    MDExtendedFabButton,
+    MDExtendedFabButtonIcon,
+    MDExtendedFabButtonText,
 )
 
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
 
-class MainApp(MDApp):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.title = "KivyMD Examples - Buttons"
-        self.theme_cls.primary_palette = "Blue"
+KV = """
+MDScreen:
+    md_bg_color: app.theme_cls.backgroundColor
 
+    MDIconButton:
+        on_release: app.open_menu(self)
+        pos_hint: {"top": .98}
+        x: "12dp"
+        icon: "menu"
+
+    ScrollView:
+        size_hint_y: None
+        height: root.height - dp(68)
+
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: "24dp", 0, "24dp", 0
+            adaptive_height: True
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+
+                MDLabel:
+                    text: "MDIconButton"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: icon_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+                md_bg_color: app.theme_cls.secondaryContainerColor
+                radius: "12dp"
+
+                MDLabel:
+                    text: "MDIconButton (custom color)"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: custom_icon_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+
+                MDLabel:
+                    text: "MDFabButton"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: fab_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+                md_bg_color: app.theme_cls.secondaryContainerColor
+                radius: "12dp"
+
+                MDLabel:
+                    text: "MDFabButton (custom color)"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: custom_fab_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+
+                MDLabel:
+                    text: "MDButton"
+                    adaptive_height: True
+                    bold: True
+
+                MDBoxLayout:
+                    id: md_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp", 0, "24dp", "24dp"
+
+                MDLabel:
+                    text: "MDButton (with icon)"
+                    adaptive_height: True
+                    bold: True
+
+                MDBoxLayout:
+                    id: md_button_icon_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+                md_bg_color: app.theme_cls.secondaryContainerColor
+                radius: "12dp"
+
+                MDLabel:
+                    text: "MDButton (custom color)"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: custom_md_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "24dp"
+                padding: "24dp"
+                radius: "12dp"
+
+                MDLabel:
+                    text: "MDExtendedFabButton"
+                    bold: True
+                    adaptive_height: True
+
+                MDBoxLayout:
+                    id: extended_fab_button_box
+                    adaptive_height: True
+                    spacing: "12dp"
+
+                    Widget:
+"""
+
+
+class Example(MDApp, CommonApp):
     def build(self):
-        self.root = Factory.ExampleButtons()
+        self.theme_cls.dynamic_color = True
+        return Builder.load_string(KV)
+
+    def disabled_widgets(self):
+        for button in (
+            self.root.ids.fab_button_box.children
+            + self.root.ids.custom_fab_button_box.children
+            + self.root.ids.custom_icon_button_box.children
+            + self.root.ids.md_button_box.children
+            + self.root.ids.icon_button_box.children
+            + self.root.ids.md_button_icon_box.children
+            + self.root.ids.custom_md_button_box.children
+            + self.root.ids.extended_fab_button_box.children
+        ):
+            button.disabled = not button.disabled
+
+    def on_start(self):
+        styles = ["standard", "filled", "outlined", "tonal"]
+        color_disabled = [
+            0.4627450980392157,
+            0.47058823529411764,
+            0.07450980392156863,
+            0.38,
+        ]
+
+        for style in styles:
+            self.root.ids.icon_button_box.add_widget(
+                MDIconButton(style=style, icon="heart")
+            )
+            if style in ["filled", "tonal"]:
+                self.root.ids.custom_icon_button_box.add_widget(
+                    MDIconButton(
+                        style=style,
+                        icon="heart",
+                        theme_bg_color="Custom",
+                        theme_icon_color="Custom",
+                        md_bg_color={"filled": "brown", "tonal": "green"}[
+                            style
+                        ],
+                        icon_color={"filled": "green", "tonal": "brown"}[style],
+                        icon_color_disabled="black",
+                        md_bg_color_disabled=color_disabled,
+                    )
+                )
+            elif style == "outlined":
+                self.root.ids.custom_icon_button_box.add_widget(
+                    MDIconButton(
+                        style=style,
+                        icon="heart",
+                        theme_icon_color="Custom",
+                        theme_line_color="Custom",
+                        line_color="brown",
+                        icon_color="green",
+                        icon_color_disabled="black",
+                        md_bg_color_disabled=color_disabled,
+                    )
+                )
+            elif style == "standard":
+                self.root.ids.custom_icon_button_box.add_widget(
+                    MDIconButton(
+                        style=style,
+                        icon="heart",
+                        theme_icon_color="Custom",
+                        icon_color="green",
+                        icon_color_disabled="black",
+                        md_bg_color_disabled=color_disabled,
+                    )
+                )
+
+        styles = ["filled", "outlined", "tonal", "elevated", "text"]
+        for style in styles:
+            text = style.capitalize()
+            self.root.ids.md_button_box.add_widget(
+                MDButton(
+                    MDButtonText(
+                        text=text,
+                    ),
+                    style=style,
+                )
+            )
+            self.root.ids.md_button_icon_box.add_widget(
+                MDButton(
+                    MDButtonIcon(
+                        icon="heart",
+                    ),
+                    MDButtonText(
+                        text=text,
+                    ),
+                    style=style,
+                )
+            )
+            self.root.ids.custom_md_button_box.add_widget(
+                MDButton(
+                    MDButtonIcon(
+                        icon="heart",
+                        theme_icon_color="Custom",
+                        icon_color="yellow",
+                        icon_color_disabled="black",
+                    ),
+                    MDButtonText(
+                        text=text,
+                        theme_text_color="Custom",
+                        text_color={
+                            "filled": "white",
+                            "tonal": "white",
+                            "outlined": "green",
+                            "text": "green",
+                            "elevated": "white",
+                        }[style],
+                    ),
+                    style=style,
+                    theme_bg_color="Custom",
+                    theme_line_color="Custom"
+                    if style == "outlined"
+                    else "Primary",
+                    md_bg_color={
+                        "filled": "brown",
+                        "tonal": "brown",
+                        "outlined": self.theme_cls.transparentColor,
+                        "text": self.theme_cls.transparentColor,
+                        "elevated": "red",
+                    }[style],
+                    line_color="green",
+                    md_bg_color_disabled=color_disabled,
+                )
+            )
+
+        styles = {
+            "standard": "surface",
+            "small": "secondary",
+            "large": "tertiary",
+        }
+        for style in styles.keys():
+            self.root.ids.fab_button_box.add_widget(
+                MDFabButton(
+                    style=style, icon="pencil-outline", color_map=styles[style]
+                )
+            )
+            self.root.ids.custom_fab_button_box.add_widget(
+                MDFabButton(
+                    style=style,
+                    icon="heart",
+                    theme_bg_color="Custom",
+                    md_bg_color="brown",
+                    theme_icon_color="Custom",
+                    icon_color="yellow",
+                    icon_color_disabled="lightgrey",
+                    md_bg_color_disabled=color_disabled,
+                )
+            )
+        button = MDExtendedFabButton(
+            MDExtendedFabButtonIcon(
+                icon="pencil-outline",
+            ),
+            MDExtendedFabButtonText(
+                text="Compose",
+            ),
+            fab_state="expand",
+        )
+        button.bind(on_release=self.fab_button_expand)
+        self.root.ids.extended_fab_button_box.add_widget(
+            MDExtendedFabButton(
+                MDExtendedFabButtonText(
+                    text="Compose",
+                    theme_text_color="Custom",
+                    text_color="red",
+                ),
+                fab_state="expand",
+            )
+        )
+        self.root.ids.extended_fab_button_box.add_widget(button)
+
+    def fab_button_expand(self, instance):
+        def fab_button_expand(*args):
+            instance.fab_state = (
+                "expand" if instance.fab_state == "collapse" else "collapse"
+            )
+
+        Clock.schedule_once(fab_button_expand, 0.3)
 
 
-if __name__ == "__main__":
-    MainApp().run()
+Example().run()
+
 ```
