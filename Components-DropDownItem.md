@@ -1,65 +1,62 @@
-![useranimationcard.gif](https://raw.githubusercontent.com/HeaTTheatR/KivyMD-data/master/gallery/kivymddoc/menu-position-center.gif)
-
 ## Example of using MDDropDownItem:
 
 ```python
 from kivy.lang import Builder
-from kivy.metrics import dp
-from kivy.properties import StringProperty
 
-from kivymd.uix.list import OneLineIconListItem
-from kivymd.app import MDApp
 from kivymd.uix.menu import MDDropdownMenu
+from kivymd.app import MDApp
 
-KV = '''
-<IconListItem>
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
 
-    IconLeftWidget:
-        icon: root.icon
-
-
+KV = """
 MDScreen
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDIconButton:
+        on_release: app.open_menu(self)
+        pos_hint: {"top": .98}
+        x: "12dp"
+        icon: "menu"
 
     MDDropDownItem:
         id: drop_item
-        pos_hint: {'center_x': .5, 'center_y': .5}
-        text: 'Item 0'
-        on_release: app.menu.open()
-'''
+        pos_hint: {"center_x": .5, "center_y": .5}
+        on_release: app.open_drop_item_menu(self)
+
+        MDDropDownItemText:
+            id: drop_text
+            text: "Item"
+"""
 
 
-class IconListItem(OneLineIconListItem):
-    icon = StringProperty()
+class Example(MDApp, CommonApp):
+    drop_item_menu: MDDropdownMenu = None
 
-
-class Test(MDApp):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.screen = Builder.load_string(KV)
+    def open_drop_item_menu(self, item):
         menu_items = [
             {
-                "viewclass": "IconListItem",
-                "icon": "git",
-                "text": f"Item {i}",
-                "height": dp(56),
-                "on_release": lambda x=f"Item {i}": self.set_item(x),
-            } for i in range(5)
+                "text": f"{i}",
+                "on_release": lambda x=f"Item {i}": self.menu_callback(x),
+            }
+            for i in range(5)
         ]
-        self.menu = MDDropdownMenu(
-            caller=self.screen.ids.drop_item,
-            items=menu_items,
-            position="center",
-            width_mult=4,
-        )
-        self.menu.bind()
+        if not self.drop_item_menu:
+            self.drop_item_menu = MDDropdownMenu(
+                caller=item, items=menu_items, position="center"
+            )
+        self.drop_item_menu.open()
 
-    def set_item(self, text_item):
-        self.screen.ids.drop_item.set_item(text_item)
-        self.menu.dismiss()
+    def menu_callback(self, text_item):
+        self.root.ids.drop_text.text = text_item
+        self.drop_item_menu.dismiss()
+
+    def disabled_widgets(self):
+        self.root.ids.drop_item.disabled = not self.root.ids.drop_item.disabled
 
     def build(self):
-        return self.screen
+        return Builder.load_string(KV)
 
 
-Test().run()
+Example().run()
 ```
