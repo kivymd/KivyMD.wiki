@@ -47,7 +47,7 @@ Useful links
 
 * [Navigation bar](Components-Bottom-App-Bar)
 * [Bottom sheet](Components-Bottom-Sheet)
-* [Bottom Navigation](Components-Bottom-Navigation)
+* [Bottom app bar](Components-Bottom-Navigation)
 * [Button](Components-Button)
 * [Chip](Components-Chip)
 * [Date Picker](Components-Date-Picker)
