@@ -12,6 +12,7 @@ from kivymd.uix.navigationbar import (
 )
 from kivymd.app import MDApp
 
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
 from examples.common_app import CommonApp, KV
 
 
