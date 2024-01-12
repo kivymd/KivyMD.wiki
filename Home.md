@@ -60,7 +60,7 @@ Useful links
 * [Navigation Drawer](Components-Navigation-Drawer)
 * [SmartTile](Components-SmartTile)
 * [Snackbar](Components-Snackbar)
-* [Slider and ProgressBar](Components-Slider-and-ProgressBar)
+* [Slider](Components-Slider)
 * [Tabs](Components-Tabs)
 * [Tooltips](Components-Tooltips)
 * [Text Field](Components-Text-Field)
