@@ -10,7 +10,7 @@
 
 * [Navigation bar](Components-Navigation-bar)
 * [Bottom sheet](Components-Bottom-Sheet)
-* [Bottom app bar](Components-app-bar)
+* [Bottom app bar](Components-Bottom-app-bar)
 * [Button](Components-Button)
 * [Chip](Components-Chip)
 * [Date Picker](Components-Date-Picker)
