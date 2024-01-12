@@ -20,7 +20,6 @@
 * [Expansion Panel](Components-Expansion-Panel)
 * [List Item with Checkbox](Components-List-Item-with-Checkbox)
 * [Navigation Drawer](Components-Navigation-Drawer)
-* [Refresh Layout](Components-Refresh-Layout)
 * [SmartTileWithStar](Components-SmartTileWithStar)
 * [Snackbar](Components-Snackbar)
 * [Slider and ProgressBar](Components-Slider-and-ProgressBar)
