@@ -45,8 +45,6 @@ Useful links
 
 ### Components
 
-* [Backdrop](Components-Backdrop)
-* [Banner](Components-Banner)
 * [Bottom App Bar](Components-Bottom-App-Bar)
 * [Bottom Sheet](Components-Bottom-Sheet)
 * [Bottom Navigation](Components-Bottom-Navigation)
@@ -66,7 +64,6 @@ Useful links
 * [SmartTileWithStar](Components-SmartTileWithStar)
 * [Snackbar](Components-Snackbar)
 * [Slider and ProgressBar](Components-Slider-and-ProgressBar)
-* [Floating Action Button Speed Dial](Components-Floating-Action-Button-Speed-Dial)
 * [Tabs](Components-Tabs)
 * [Tooltips](Components-Tooltips)
 * [Text Field](Components-Text-Field)
