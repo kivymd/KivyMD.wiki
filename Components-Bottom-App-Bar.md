@@ -1,130 +1,115 @@
-![appbar.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/appbar.gif)
-
-## Example of using MDBottomAppBar:
+## Example of using Navigation bar:
 
 ```python
 from kivy.lang import Builder
-from kivy.factory import Factory
+from kivy.metrics import dp
 
+from kivymd.uix.navigationbar import (
+    MDNavigationBar,
+    MDNavigationItem,
+    MDNavigationItemLabel,
+    MDNavigationItemIcon,
+)
 from kivymd.app import MDApp
 
-Builder.load_string(
-    """
-<StyleLabel@MDLabel>:
-    adaptive_height: True
+from examples.common_app import CommonApp, KV
 
 
-<StyleItemCheck@MDBoxLayout>:
-    group: ""
-    text: ""
-    active: False
-    adaptive_height: True
-
-    MDCheckbox:
-        group: root.group
-        active: root.active
-        size_hint: None, None
-        size: dp(48), dp(48)
-        pos_hint: {"center_y": .5}
-        on_active: app.callback(root.text, self.active)
-
-    StyleLabel:
-        text: root.text
-        pos_hint: {"center_y": .5}
-
-
-<BottomAppBar@Screen>
-    name: "bottom app bar"
-
-    MDBoxLayout:
-        spacing: dp(10)
-        orientation: "vertical"
-
-        MDToolbar:
-            title: "Title"
-            md_bg_color: app.theme_cls.primary_color
-            left_action_items: [["menu", lambda x: x]]
-
-        ScrollView:
-
-            MDGridLayout:
-                adaptive_height: True
-                cols: 1
-                padding: "10dp"
-                spacing: "10dp"
-
-                MDSeparator:
-
-                StyleLabel:
-                    text: "Notch"
-
-                StyleItemCheck:
-                    group: "notch"
-                    text: "On"
-                    active: True
-
-                StyleItemCheck:
-                    group: "notch"
-                    text: "Off"
-
-                MDSeparator:
-
-                StyleLabel:
-                    text: "Position"
-
-                StyleItemCheck:
-                    group: "pos"
-                    text: "Attached - Center"
-                    active: True
-
-                StyleItemCheck:
-                    group: "pos"
-                    text: "Attached - End"
-
-                StyleItemCheck:
-                    group: "pos"
-                    text: "Free - Center"
-
-                StyleItemCheck:
-                    group: "pos"
-                    text: "Free - End"
-
-        MDBottomAppBar:
-
-            MDToolbar:
-                id: toolbar
-                title: "Title"
-                icon: "git"
-                type: "bottom"
-                left_action_items: [["menu", lambda x: x]]
-"""
-)
-
-
-class MainApp(MDApp):
-    def __init__(self, **kwargs):
-        self.title = "KivyMD Examples - Bottom App Bar"
-        super().__init__(**kwargs)
-
+class Example(MDApp, CommonApp):
     def build(self):
-        self.root = Factory.BottomAppBar()
+        return Builder.load_string(KV)
 
-    def callback(self, text, value):
-        if value and self.root:
-            if text == "Off":
-                self.root.ids.toolbar.remove_notch()
-            elif text == "On":
-                self.root.ids.toolbar.set_notch()
-            elif text == "Attached - End":
-                self.root.ids.toolbar.mode = "end"
-            elif text == "Attached - Center":
-                self.root.ids.toolbar.mode = "center"
-            elif text == "Free - End":
-                self.root.ids.toolbar.mode = "free-end"
-            elif text == "Free - Center":
-                self.root.ids.toolbar.mode = "free-center"
+    def on_switch_tabs(
+        self,
+        bar: MDNavigationBar,
+        item: MDNavigationItem,
+        item_icon: str,
+        item_text: str,
+    ):
+        ...
+
+    def on_start(self):
+        self.root.ids.widget_box.height = dp(80)
+        self.root.ids.widget_box.add_widget(
+            MDNavigationBar(
+                MDNavigationItem(
+                    MDNavigationItemIcon(
+                        icon="gmail",
+                    ),
+                    MDNavigationItemLabel(
+                        text="Mail",
+                    ),
+                ),
+                MDNavigationItem(
+                    MDNavigationItemIcon(
+                        icon="twitter",
+                    ),
+                    MDNavigationItemLabel(
+                        text="Twitter",
+                    ),
+                ),
+                MDNavigationItem(
+                    MDNavigationItemIcon(
+                        icon="linkedin",
+                    ),
+                    MDNavigationItemLabel(
+                        text="LinkedIN",
+                    ),
+                ),
+                on_switch_tabs=self.on_switch_tabs,
+            )
+        )
+
+        self.root.ids.custom_widget_box.add_widget(
+            MDNavigationBar(
+                MDNavigationItem(
+                    MDNavigationItemIcon(
+                        icon="gmail",
+                        theme_icon_color="Custom",
+                        icon_color_normal="brown",
+                        icon_color_active="white",
+                    ),
+                    MDNavigationItemLabel(
+                        text="Mail",
+                        theme_text_color="Custom",
+                        text_color_active="white",
+                    ),
+                    indicator_color="grey",
+                ),
+                MDNavigationItem(
+                    MDNavigationItemIcon(
+                        icon="twitter",
+                        theme_icon_color="Custom",
+                        icon_color_normal="brown",
+                        icon_color_active="white",
+                    ),
+                    MDNavigationItemLabel(
+                        text="Twitter",
+                        theme_text_color="Custom",
+                        text_color_active="white",
+                    ),
+                    indicator_color="grey",
+                ),
+                MDNavigationItem(
+                    MDNavigationItemIcon(
+                        icon="linkedin",
+                        theme_icon_color="Custom",
+                        icon_color_normal="brown",
+                        icon_color_active="white",
+                    ),
+                    MDNavigationItemLabel(
+                        text="LinkedIN",
+                        theme_text_color="Custom",
+                        text_color_active="white",
+                    ),
+                    indicator_color="grey",
+                ),
+                theme_bg_color="Custom",
+                md_bg_color="silver",
+                on_switch_tabs=self.on_switch_tabs,
+            )
+        )
 
 
-if __name__ == "__main__":
-    MainApp().run()
+Example().run()
 ```
