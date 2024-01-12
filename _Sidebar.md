@@ -20,7 +20,7 @@
 * [Expansion Panel](Components-Expansion-Panel)
 * [List Item with Checkbox](Components-List-Item-with-Checkbox)
 * [Navigation Drawer](Components-Navigation-Drawer)
-* [SmartTileWithStar](Components-SmartTileWithStar)
+* [SmartTile](Components-SmartTile)
 * [Snackbar](Components-Snackbar)
 * [Slider and ProgressBar](Components-Slider-and-ProgressBar)
 * [Floating Action Button Speed Dial](Components-Floating-Action-Button-Speed-Dial)
