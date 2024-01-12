@@ -1,121 +1,165 @@
-![chips.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/snackbar.gif)
-
 ## Example of using MDSnackbar:
 
 ```python
 from kivy.lang import Builder
-from kivy.animation import Animation
-from kivy.clock import Clock
 from kivy.metrics import dp
+from kivy.uix.widget import Widget
 
+from kivymd.uix.button import MDButton, MDButtonText
+from kivymd.uix.snackbar import (
+    MDSnackbar,
+    MDSnackbarSupportingText,
+    MDSnackbarButtonContainer,
+    MDSnackbarActionButton,
+    MDSnackbarActionButtonText,
+    MDSnackbarCloseButton,
+    MDSnackbarText,
+)
 from kivymd.app import MDApp
-from kivymd.uix.button import MDFlatButton
-from kivymd.uix.snackbar import Snackbar
-from kivymd.toast import toast
 
-root_kv = """
-#:import Window kivy.core.window.Window
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
 
-
+KV = """
 MDScreen:
-    name: "snackbar"
+    md_bg_color: self.theme_cls.backgroundColor
+
+    MDIconButton:
+        on_release: app.open_menu(self)
+        pos_hint: {"top": .98}
+        x: "12dp"
+        icon: "menu"
 
     MDBoxLayout:
+        id: box
         orientation: "vertical"
-        spacing: dp(10)
-
-        MDToolbar:
-            title: "Snackbar"
-
-        MDBoxLayout:
-            orientation: "vertical"
-            spacing: dp(10)
-            padding: dp(10)
-
-            Widget:
-
-            MDRaisedButton:
-                text: "Create simple snackbar"
-                pos_hint: {"center_x": .5}
-                on_release: app.show_example_snackbar("simple")
-
-            MDRaisedButton:
-                text: "Create snackbar with button"
-                pos_hint: {"center_x": .5}
-                on_release: app.show_example_snackbar("button")
-
-            MDRaisedButton:
-                text: "Create snackbar with a lot of text"
-                pos_hint: {"center_x": .5}
-                on_release: app.show_example_snackbar("verylong")
-
-            MDSeparator:
-
-            MDLabel:
-                text: "Click the MDFloatingActionButton to show the following example..."
-                halign: "center"
-
-            Widget:
-
-    MDFloatingActionButton:
-        id: button
-        md_bg_color: app.theme_cls.primary_color
-        x: Window.width - self.width - dp(10)
-        y: dp(10)
-        on_release: app.show_example_snackbar("float")
+        adaptive_size: True
+        spacing: "8dp"
+        pos_hint: {'center_x': .5, 'center_y': .5}
 """
 
 
-class MainApp(MDApp):
-    _interval = 0
-    my_snackbar = None
-
+class Example(MDApp, CommonApp):
     def build(self):
-        self.root = Builder.load_string(root_kv)
+        return Builder.load_string(KV)
 
-    def show_example_snackbar(self, snack_type):
-        def callback(instance):
-            toast(instance.text)
+    def disabled_widgets(self):
+        ...
 
-        def wait_interval(interval):
-            self._interval += interval
-            if self._interval > self.my_snackbar.duration + 0.5:
-                Animation(y=dp(10), d=0.2).start(self.root.ids.button)
-                Clock.unschedule(wait_interval)
-                self._interval = 0
-                self.my_snackbar = None
+    def on_start(self):
+        data = {
+            "Single-line snackbar": self.show_snack_single_line,
+            "Single-line snackbar with action": self.show_snack_single_line_with_action,
+            "Single-line snackbar with action and close buttons": self.show_snack_single_line_with_action_and_close_button,
+            "Two-line snackbar with action and close buttons at the bottom": self.show_snack_two_line_with_action_and_close_button_at_botton,
+        }
 
-        if snack_type == "simple":
-            Snackbar(text="This is a snackbar!", padding=20).open()
-        elif snack_type == "button":
-            snackbar = Snackbar(text="This is a snackbar")
-            snackbar.buttons = [
-                MDFlatButton(
-                    text="UPDATE",
-                    text_color=(1, 1, 1, 1),
-                    on_release=snackbar.dismiss,
-                ),
-                MDFlatButton(
-                    text="CANCEL",
-                    text_color=(1, 1, 1, 1),
-                    on_release=snackbar.dismiss,
-                ),
-            ]
-            snackbar.open()
-        elif snack_type == "verylong":
-            Snackbar(
-                text="This is a very very very very very very very " "long snackbar!"
-            ).open()
-        elif snack_type == "float":
-            if not self.my_snackbar:
-                self.my_snackbar = Snackbar(text="This is a snackbar!", duration=3)
-                self.my_snackbar.open()
-                anim = Animation(y=dp(72), d=0.2)
-                anim.bind(
-                    on_complete=lambda *args: Clock.schedule_interval(wait_interval, 0)
+        for text_button, function in data.items():
+            self.root.ids.box.add_widget(
+                MDButton(
+                    MDButtonText(
+                        text=text_button,
+                    ),
+                    on_release=lambda x, f=function: f(),
                 )
-                anim.start(self.root.ids.button)
+            )
+
+    def show_snack_single_line(self):
+        MDSnackbar(
+            MDSnackbarText(
+                text="Single-line snackbar",
+            ),
+            y=dp(24),
+            pos_hint={"center_x": 0.5},
+            size_hint_x=0.5,
+        ).open()
+
+    def show_snack_single_line_with_action(self):
+        MDSnackbar(
+            MDSnackbarSupportingText(
+                text="Single-line snackbar with action",
+            ),
+            MDSnackbarButtonContainer(
+                MDSnackbarActionButton(
+                    MDSnackbarActionButtonText(text="Action button"),
+                ),
+                pos_hint={"center_y": 0.5},
+            ),
+            y=dp(24),
+            orientation="horizontal",
+            pos_hint={"center_x": 0.5},
+            size_hint_x=0.5,
+        ).open()
+
+    def show_snack_single_line_with_action_and_close_button(self):
+        MDSnackbar(
+            MDSnackbarSupportingText(
+                text="Single-line snackbar with action and close buttons",
+            ),
+            MDSnackbarButtonContainer(
+                MDSnackbarActionButton(
+                    MDSnackbarActionButtonText(
+                        text="Action button",
+                    ),
+                ),
+                MDSnackbarCloseButton(
+                    icon="close",
+                ),
+                pos_hint={"center_y": 0.5},
+            ),
+            y=dp(24),
+            orientation="horizontal",
+            pos_hint={"center_x": 0.5},
+            size_hint_x=0.8,
+        ).open()
+
+    def show_snack_two_line_with_action_and_close_button(self):
+        MDSnackbar(
+            MDSnackbarText(
+                text="Single-line snackbar",
+            ),
+            MDSnackbarSupportingText(
+                text="with action and close buttons",
+            ),
+            MDSnackbarButtonContainer(
+                MDSnackbarActionButton(
+                    MDSnackbarActionButtonText(text="Action button"),
+                ),
+                MDSnackbarCloseButton(
+                    icon="close",
+                ),
+                pos_hint={"center_y": 0.5},
+            ),
+            y=dp(24),
+            orientation="horizontal",
+            pos_hint={"center_x": 0.5},
+            size_hint_x=0.5,
+        ).open()
+
+    def show_snack_two_line_with_action_and_close_button_at_botton(self):
+        MDSnackbar(
+            MDSnackbarText(
+                text="Single-line snackbar with action",
+            ),
+            MDSnackbarSupportingText(
+                text="and close buttons at the bottom",
+                padding=[0, 0, 0, dp(56)],
+            ),
+            MDSnackbarButtonContainer(
+                Widget(),
+                MDSnackbarActionButton(
+                    MDSnackbarActionButtonText(text="Action button"),
+                ),
+                MDSnackbarCloseButton(
+                    icon="close",
+                ),
+            ),
+            y=dp(124),
+            pos_hint={"center_x": 0.5},
+            size_hint_x=0.5,
+            padding=[0, 0, "8dp", "8dp"],
+        ).open()
 
 
-MainApp().run()
+Example().run()
 ```
