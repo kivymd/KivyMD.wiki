@@ -1,59 +1,129 @@
-![chips.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/tooltips.gif)
-
 ## Example of using MDTooltip:
 
 ```python
 from kivy.lang import Builder
+from kivy.properties import StringProperty
 
-from kivymd.app import MDApp
-from kivymd.uix.button import MDIconButton
+from kivymd.uix.navigationrail import (
+    MDNavigationRailItem,
+    MDNavigationRailMenuButton,
+)
 from kivymd.uix.tooltip import MDTooltip
-from kivymd.icon_definitions import md_icons
+from kivymd.app import MDApp
+
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
 
 KV = """
-MDBoxLayout:
-    orientation: "vertical"
+<TooltipRich>
 
-    MDToolbar:
-        title: "MDTooltip"
-        elevation: 10
+    MDTooltipRich:
+        id: tooltip
+        auto_dismiss: False
+
+        MDTooltipRichSubhead:
+            text: root.tooltip_subhead
+
+        MDTooltipRichSupportingText:
+            text: root.tooltip_text
+
+        MDTooltipRichActionButton:
+            on_press: tooltip.dismiss()
+
+            MDButtonText:
+                text: root.tooltip_button_text
+
+
+<TooltipPlain>
+
+    MDTooltipPlain:
+        text: root.tooltip_text
+
+
+<CommonNavigationRailItem>
+
+    MDNavigationRailItemIcon:
+        icon: root.icon
+
+    MDNavigationRailItemLabel:
+        text: root.text
+
+
+MDBoxLayout:
+
+    MDNavigationRail:
+        id: rail
+
+        TooltipNavigationRailMenuButton:
+            icon: "menu"
+            on_release: app.open_menu(self)
+            tooltip_subhead: "Add others"
+            tooltip_button_text: "Learn more"
+            tooltip_text:
+                "Grant value is calculated using the closing stock price \\n" \
+                "from the day before the grant date. Amounts do not \\n" \
+                "reflect tax witholdings."
+
+        MDNavigationRailFabButton:
+            icon: "home"
+
+        CommonNavigationRailItem:
+            icon: "folder-outline"
+            text: "Files"
+            tooltip_text: "Files"
+
+        CommonNavigationRailItem:
+            icon: "bookmark-outline"
+            text: "Bookmark"
+            tooltip_text: "Bookmark"
+
+        CommonNavigationRailItem:
+            icon: "library-outline"
+            text: "Library"
+            tooltip_text: "Library"
 
     MDScreen:
-
-        MDBoxLayout:
-            id: box
-            adaptive_size: True
-            padding: "10dp"
-            spacing: "10dp"
-            pos_hint: {"center_x": .5, "center_y": .9}
+        md_bg_color: self.theme_cls.secondaryContainerColor
 """
 
 
-class IconButtonTooltips(MDIconButton, MDTooltip):
-    pass
+class TooltipPlain(MDTooltip):
+    """Implements your plain tooltip base class."""
+
+    tooltip_text = StringProperty()
 
 
-class MainApp(MDApp):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+class TooltipRich(MDTooltip):
+    """Implements your rich tooltip base class."""
 
+    tooltip_subhead = StringProperty()
+    tooltip_text = StringProperty()
+    tooltip_button_text = StringProperty()
+
+
+class TooltipNavigationRailItem(TooltipPlain, MDNavigationRailItem):
+    """Implements a item with tooltip plain behavior."""
+
+
+class TooltipNavigationRailMenuButton(TooltipRich, MDNavigationRailMenuButton):
+    """Implements a button with tooltip rich behavior."""
+
+
+class CommonNavigationRailItem(TooltipNavigationRailItem):
+    """Implements a common item for `MDNavigationRailItem`."""
+
+    text = StringProperty()
+    icon = StringProperty()
+
+
+class Example(MDApp, CommonApp):
     def build(self):
+        self.theme_cls.primary_palette = "Olive"
         return Builder.load_string(KV)
 
-    def on_start(self):
-        for name_icon in list(md_icons.keys())[10:16]:
-            self.root.ids.box.add_widget(
-                IconButtonTooltips(
-                    icon=name_icon,
-                    tooltip_text=name_icon,
-                )
-            )
+    def disabled_widgets(self):
+        ...
 
 
-MainApp().run()
+Example().run()
 ```
-
-## MDTooltip Behavior on Mobile:
-
-![chips.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/tooltips-on-mobile.gif)
-
