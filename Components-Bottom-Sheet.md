@@ -1,300 +1,83 @@
-![bottomsheet.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/bottomsheet.gif)
-
-## Example of using MDBottomSheet:
+## Example of using MDBottom sheet:
 
 ```python
 from kivy.lang import Builder
-from kivy.factory import Factory
-from kivy.uix.boxlayout import BoxLayout
+
 from kivymd.app import MDApp
-from kivymd.theming import ThemeManager
-from kivymd.toast import toast
-from kivymd.uix.bottomsheet import (
-    MDCustomBottomSheet,
-    MDGridBottomSheet,
-    MDListBottomSheet,
-)
 
-Builder.load_string(
-    """
-#:import Window kivy.core.window.Window
-#:import get_hex_from_color kivy.utils.get_hex_from_color
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
 
+KV = """
+MDScreen:
+    md_bg_color: self.theme_cls.backgroundColor
 
-<ContentForPopupScreen@BoxLayout>
-    id: box
-    orientation: "vertical"
-    padding: dp(10)
-    spacing: dp(10)
-    size_hint_y: None
-    height: self.minimum_height
-    pos_hint: {"top": 1}
+    MDIconButton:
+        on_release: app.open_menu(self)
+        pos_hint: {"top": .98}
+        x: dp(12)
+        icon: "menu"
 
-    BoxLayout:
-        size_hint_y: None
-        height: self.minimum_height
+    MDNavigationLayout:
 
-        Widget:
+        MDScreenManager:
 
-        MDRoundFlatButton:
-            text: "Free call"
-            on_press: app.callback_for_menu_items(self.text)
-            md_bg_color: 1, 1, 1, .4
-            text_color: app.theme_cls.bg_dark
+            MDScreen:
 
-        Widget:
+                MDBoxLayout:
+                    spacing: "24dp"
+                    pos_hint: {"center_x": .5, "center_y": .7}
+                    adaptive_size: True
 
-        MDRoundFlatButton:
-            text: "Free message"
-            on_press: app.callback_for_menu_items(self.text)
-            md_bg_color: 1, 1, 1, .4
-            text_color: app.theme_cls.bg_dark
+                    MDButton:
+                        on_release: app.open_sheet(sheet, "standard")
 
-        Widget:
+                        MDButtonText:
+                            text: "Open standard sheet"
 
-    OneLineIconListItem:
-        text: "Video call"
-        on_press: app.callback_for_menu_items(self.text)
+                    MDButton:
+                        on_release: app.open_sheet(sheet, "modal")
 
-        IconLeftWidget:
-            icon: "camera-front-variant"
+                        MDButtonText:
+                            text: "Open modal sheet"
 
-    TwoLineIconListItem:
-        text: "Call Viber Out"
-        on_press: app.callback_for_menu_items(self.text)
-        secondary_text:
-            "[color=%s]Advantageous rates for calls[/color]" \
-            % get_hex_from_color([0, 0, 0, .5])
-
-        IconLeftWidget:
-            icon: "phone"
-
-    TwoLineIconListItem:
-        text: "Call over mobile network"
-        on_press: app.callback_for_menu_items(self.text)
-        secondary_text:
-            "[color=%s]Operator's tariffs apply[/color]" \
-            % get_hex_from_color([0, 0, 0, .5])
-
-        IconLeftWidget:
-            icon: "remote"
-
-
-<BoxContentForBottomSheetCustomScreenList>
-    orientation: "vertical"
-    padding: dp(10)
-    spacing: dp(10)
-    size_hint_y: None
-    height: self.minimum_height
-    pos_hint: {"top": 1}
-
-    ScrollView:
-
-        GridLayout:
-            id: box
+        MDBottomSheet:
+            id: sheet
             size_hint_y: None
-            height: self.minimum_height
-            cols: 1
+            height: "320dp"
+            background_color: self.theme_cls.surfaceColor
+            drawer_type: "standard"
 
+            MDBottomSheetDragHandle:
 
-<ContentForBottomSheetCustomScreenList@TwoLineIconListItem>
-    text: "Call over mobile network"
-    on_press: app.callback_for_menu_items(self.text)
-    secondary_text:
-        "[color=%s]Operator's tariffs apply[/color]" \
-        % get_hex_from_color([0, 0, 0, .5])
+                MDBottomSheetDragHandleTitle:
+                    text: "MDBottomSheet"
+                    adaptive_height: True
+                    pos_hint: {"center_y": .5}
 
-    IconLeftWidget:
-        icon: "remote"
+                MDBottomSheetDragHandleButton:
+                    icon: "close"
+                    on_release: sheet.set_state("toggle")
 
-
-<CustomItemButton@AnchorLayout>
-    size_hint_y: None
-    height: "32dp"
-    anchor_x: "center"
-    text: ""
-    callback: None
-
-    MDRaisedButton:
-        text: root.text
-        on_release: root.callback()
-
-
-<BottomSheet@Screen>
-    name: "bottom sheet"
-
-    BoxLayout:
-        orientation: "vertical"
-        spacing: dp(10)
-
-        MDToolbar:
-            title: "Example BottomSheet"
-            md_bg_color: app.theme_cls.primary_color
-            left_action_items: [["menu", lambda x: x]]
-            background_palette: "Primary"
-
-        ScrollView:
-
-            GridLayout:
-                size_hint_y: None
-                height: self.minimum_height
-                spacing: "20dp"
-                padding: "20dp"
-                cols: 1
-
-                CustomItemButton:
-                    text: "Open custom bottom sheet"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom")
-
-                CustomItemButton:
-                    text: "Open custom bottom sheet with list"
-                    callback: lambda: app.show_example_custom_bottom_sheet("list")
-
-                CustomItemButton:
-                    text: "Open list bottom sheet"
-                    callback: lambda: app.show_example_bottom_sheet()
-
-                CustomItemButton:
-                    text: "Open grid bottom sheet"
-                    callback: lambda: app.show_example_grid_bottom_sheet()
+            BoxLayout:
+                orientation: "vertical"
 
                 Widget:
-                    size_hint_y: None
-                    height: "5dp"
-
-                MDLabel:
-                    text: "MDBottomSheet corners"
-                    halign: "center"
-                    font_style: "H6"
-
-                MDSeparator:
-
-                CustomItemButton:
-                    text: "Corner 'top_left'"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", "top_left")
-
-                CustomItemButton:
-                    text: "Corner 'top_right'"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", "top_right")
-
-                CustomItemButton:
-                    text: "Corners 'top'"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", "top")
-
-                CustomItemButton:
-                    text: "Corner 'bottom_left'"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", "bottom_left")
-
-                CustomItemButton:
-                    text: "Corner 'bottom_right'"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", "bottom_right")
-
-                CustomItemButton:
-                    text: "Corners 'bottom'"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", "bottom")
-
-                Widget:
-                    size_hint_y: None
-                    height: "5dp"
-
-                MDLabel:
-                    text: "MDBottomSheet without animation opening"
-                    halign: "center"
-                    font_style: "H6"
-
-                MDSeparator:
-
-                CustomItemButton:
-                    text: "MDBottomSheet without animation opening"
-                    callback: lambda: app.show_example_custom_bottom_sheet("custom", None, False)
 """
-)
 
 
-class BoxContentForBottomSheetCustomScreenList(BoxLayout):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-
-        for i in range(10):
-            self.ids.box.add_widget(Factory.ContentForBottomSheetCustomScreenList())
-
-
-class MainApp(MDApp):
-    def __init__(self, **kwargs):
-        self.title = "KivyMD Examples - Bottom Sheet"
-        super().__init__(**kwargs)
-
+class Example(MDApp, CommonApp):
     def build(self):
-        self.root = Factory.BottomSheet()
+        self.theme_cls.primary_palette = "Olive"
+        return Builder.load_string(KV)
 
-    def callback_for_menu_items(self, *args):
-        toast(args[0])
+    def open_sheet(self, sheet, drawer_type):
+        sheet.drawer_type = drawer_type
+        sheet.set_state("toggle")
 
-    def show_example_custom_bottom_sheet(
-        self, screen_type, corner=None, animation=True
-    ):
-        """Show menu from the screen BottomSheet."""
-
-        if screen_type == "custom":
-            custom_screen_for_bottom_sheet = Factory.ContentForPopupScreen()
-        else:
-            custom_screen_for_bottom_sheet = BoxContentForBottomSheetCustomScreenList()
-
-        MDCustomBottomSheet(
-            screen=custom_screen_for_bottom_sheet,
-            bg_color=[0.2, 0.2, 0.2, 1],
-            animation=animation,
-            radius_from=corner,
-        ).open()
-
-    def show_example_bottom_sheet(self):
-        bs_menu = MDListBottomSheet()
-        bs_menu.add_item(
-            "Here's an item with text only",
-            lambda x: self.callback_for_menu_items("Here's an item with text only"),
-        )
-        bs_menu.add_item(
-            "Here's an item with an icon",
-            lambda x: self.callback_for_menu_items("Here's an item with an icon"),
-            icon="clipboard-account",
-        )
-        bs_menu.add_item(
-            "Here's another!",
-            lambda x: self.callback_for_menu_items("Here's another!"),
-            icon="nfc",
-        )
-        bs_menu.open()
-
-    def show_example_grid_bottom_sheet(self):
-        bs_menu = MDGridBottomSheet()
-        bs_menu.add_item(
-            "Facebook",
-            lambda x: self.callback_for_menu_items("Facebook"),
-            icon_src="demos/kitchen_sink/assets/facebook-box.png",
-        )
-        bs_menu.add_item(
-            "YouTube",
-            lambda x: self.callback_for_menu_items("YouTube"),
-            icon_src="demos/kitchen_sink/assets/youtube-play.png",
-        )
-        bs_menu.add_item(
-            "Twitter",
-            lambda x: self.callback_for_menu_items("Twitter"),
-            icon_src="demos/kitchen_sink/assets/twitter.png",
-        )
-        bs_menu.add_item(
-            "Da Cloud",
-            lambda x: self.callback_for_menu_items("Da Cloud"),
-            icon_src="demos/kitchen_sink/assets/cloud-upload.png",
-        )
-        bs_menu.add_item(
-            "Camera",
-            lambda x: self.callback_for_menu_items("Camera"),
-            icon_src="demos/kitchen_sink/assets/camera.png",
-        )
-        bs_menu.open()
+    def disabled_widgets(self):
+        ...
 
 
-if __name__ == "__main__":
-    MainApp().run()
+Example().run()
 ```
