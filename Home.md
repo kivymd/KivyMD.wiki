@@ -56,7 +56,6 @@ Useful links
 * [DropDownItem](Components-DropDownItem)
   * [DropDownItem with ScrollView](Components-DropDownItem-with-ScrollView)
 * [Expansion Panel](Components-Expansion-Panel)
-* [File Manager](Components-File-Manager)
 * [List Item with Checkbox](Components-List-Item-with-Checkbox)
 * [Navigation Drawer](Components-Navigation-Drawer)
 * [Refresh Layout](Components-Refresh-Layout)
