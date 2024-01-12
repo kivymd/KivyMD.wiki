@@ -1,79 +1,84 @@
-![grid.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/grid.gif)
-
 ## Example of using MDSmartTile:
 
 ```python
 from kivy.lang import Builder
+from kivy.properties import VariableListProperty
 
 from kivymd.app import MDApp
+from kivymd.uix.imagelist import MDSmartTile
 
-root_kv = """
-<MySmartTileWithLabel@SmartTileWithLabel>:
-    font_style: "Subhead"
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
+
+KV = """
+<SmartTile>
+    size_hint: None, None
+    size: "320dp", "320dp"
+
+    MDSmartTileImage:
+        source: "bg.jpg"
+        radius: root.image_radius
+
+    MDSmartTileOverlayContainer:
+        md_bg_color: 0, 0, 0, .5
+        adaptive_height: True
+        padding: "8dp"
+        spacing: "8dp"
+        radius: root.container_radius
+
+        MDIconButton:
+            icon: "heart-outline"
+            pos_hint: {"center_y": .5}
+            on_release:
+                self.icon = "heart" \\
+                if self.icon == "heart-outline" else \\
+                "heart-outline"
+
+        MDLabel:
+            text: "Ibanez GRG121DX-BKF"
+            theme_text_color: "Custom"
+            text_color: "white"
 
 
-MDBoxLayout:
-    orientation: "vertical"
+MDScreen:
+    md_bg_color: self.theme_cls.backgroundColor
 
-    MDToolbar:
-        elevation: 10
-        left_action_items: [["menu", lambda x: x]]
-        md_bg_color: app.theme_cls.primary_color
+    MDIconButton:
+        on_release: app.open_menu(self)
+        pos_hint: {"top": .98}
+        x: "12dp"
+        icon: "menu"
 
-    ScreenManager:
-        id: manager
+    MDBoxLayout:
+        adaptive_size: True
+        spacing: "24dp"
+        pos_hint: {"center_x": .5, "center_y": .5}
 
-        MDScreen:
-            name: "one"
+        SmartTile:
+            overlap: True
+            image_radius: [dp(24), ]
+            container_radius: [0, 0, dp(24), dp(24)]
 
-            MDRaisedButton:
-                pos_hint: {"center_x": .5, "center_y": .55}
-                on_release: manager.current = "two"
-                text: "Open Grid"
-
-        MDScreen:
-            name: "two"
-
-            ScrollView:
-                do_scroll_x: False
-
-                MDGridLayout:
-                    cols: 2
-                    row_default_height: (self.width - self.cols*self.spacing[0]) / self.cols
-                    row_force_default: True
-                    adaptive_height: True
-                    padding: dp(4), dp(4)
-                    spacing: dp(4)
-
-                    SmartTileWithStar:
-                        stars: 3
-                        source: "image-1.png"
-                    SmartTileWithStar:
-                        stars: 3
-                        source: "image-2.png"
-                    SmartTileWithLabel:
-                        text: "Beautiful\\n[size=12]beautiful-931152_1280.jpg[/size]"
-                        source: "beautiful-931152_1280.jpg"
-                    SmartTileWithLabel:
-                        text: "Robin\\n[size=12]robin-944887_1280.jpg[/size]"
-                        source: "robin-944887_1280.jpg"
-                    SmartTileWithLabel:
-                        text: "Kitten\\n[size=12]kitten-1049129_1280.jpg[/size]"
-                        source: "kitten-1049129_1280.jpg"
-                    SmartTileWithLabel:
-                        text: "Light-Bulb\\n[size=12]light-bulb-1042480_1280.jpg[/size]"
-                        source: "light-bulb-1042480_1280.jpg"
-                    SmartTileWithLabel:
-                        text: "Tangerines\\n[size=12]tangerines-1111529_1280.jpg[/size]"
-                        source: "tangerines-1111529_1280.jpg"
+        SmartTile:
+            overlap: False
+            image_radius: [dp(24), dp(24), 0, 0]
+            container_radius: [0, 0, dp(24), dp(24)]
 """
 
 
-class MainApp(MDApp):
+class SmartTile(MDSmartTile):
+    image_radius = VariableListProperty([0], length=4)
+    container_radius = VariableListProperty([0], length=4)
+
+
+class Example(MDApp, CommonApp):
     def build(self):
-        self.root = Builder.load_string(root_kv)
+        self.theme_cls.theme_style = "Dark"
+        return Builder.load_string(KV)
+
+    def disabled_widgets(self):
+        ...
 
 
-if __name__ == "__main__":
-    MainApp().run()
+Example().run()
 ```
