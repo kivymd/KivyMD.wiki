@@ -1,46 +1,102 @@
-### Dialog
-![alert-dialog.png](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/kivymddoc/alert-dialog.png)
-
 ## Example of using MDDialog:
 
 ```python
-    from kivy.lang import Builder
+from kivy.lang import Builder
+from kivy.uix.widget import Widget
 
-    from kivymd.app import MDApp
-    from kivymd.uix.button import MDFlatButton
-    from kivymd.uix.dialog import MDDialog
+from kivymd.app import MDApp
+from kivymd.uix.button import MDButton, MDButtonText
+from kivymd.uix.dialog import (
+    MDDialog,
+    MDDialogIcon,
+    MDDialogHeadlineText,
+    MDDialogSupportingText,
+    MDDialogButtonContainer,
+    MDDialogContentContainer,
+)
+from kivymd.uix.divider import MDDivider
+from kivymd.uix.list import (
+    MDListItem,
+    MDListItemLeadingIcon,
+    MDListItemSupportingText,
+)
 
-    KV = '''
-    MDFloatLayout:
+KV = """
+MDScreen:
+    md_bg_color: self.theme_cls.backgroundColor
 
-        MDFlatButton:
-            text: "ALERT DIALOG"
-            pos_hint: {'center_x': .5, 'center_y': .5}
-            on_release: app.show_alert_dialog()
-    '''
+    MDButton:
+        pos_hint: {'center_x': .5, 'center_y': .5}
+        on_release: app.show_alert_dialog()
 
-
-    class Example(MDApp):
-        dialog = None
-
-        def build(self):
-            return Builder.load_string(KV)
-
-        def show_alert_dialog(self):
-            if not self.dialog:
-                self.dialog = MDDialog(
-                    text="Discard draft?",
-                    buttons=[
-                        MDFlatButton(
-                            text="CANCEL", text_color=self.theme_cls.primary_color
-                        ),
-                        MDFlatButton(
-                            text="DISCARD", text_color=self.theme_cls.primary_color
-                        ),
-                    ],
-                )
-            self.dialog.open()
+        MDButtonText:
+            text: "Show dialog"
+"""
 
 
-    Example().run()
+class Example(MDApp):
+    def build(self):
+        return Builder.load_string(KV)
+
+    def show_alert_dialog(self):
+        MDDialog(
+            # ----------------------------Icon-----------------------------
+            MDDialogIcon(
+                icon="refresh",
+            ),
+            # -----------------------Headline text-------------------------
+            MDDialogHeadlineText(
+                text="Reset settings?",
+            ),
+            # -----------------------Supporting text-----------------------
+            MDDialogSupportingText(
+                text="This will reset your app preferences back to their "
+                "default settings. The following accounts will also "
+                "be signed out:",
+            ),
+            # -----------------------Custom content------------------------
+            MDDialogContentContainer(
+                MDDivider(),
+                MDListItem(
+                    MDListItemLeadingIcon(
+                        icon="gmail",
+                    ),
+                    MDListItemSupportingText(
+                        text="KivyMD-library@yandex.com",
+                    ),
+                    theme_bg_color="Custom",
+                    md_bg_color=self.theme_cls.transparentColor,
+                ),
+                MDListItem(
+                    MDListItemLeadingIcon(
+                        icon="gmail",
+                    ),
+                    MDListItemSupportingText(
+                        text="kivydevelopment@gmail.com",
+                    ),
+                    theme_bg_color="Custom",
+                    md_bg_color=self.theme_cls.transparentColor,
+                ),
+                MDDivider(),
+                orientation="vertical",
+            ),
+            # ---------------------Button container------------------------
+            MDDialogButtonContainer(
+                Widget(),
+                MDButton(
+                    MDButtonText(text="Cancel"),
+                    style="text",
+                ),
+                MDButton(
+                    MDButtonText(text="Accept"),
+                    style="text",
+                ),
+                spacing="8dp",
+            ),
+            # -------------------------------------------------------------
+        ).open()
+
+
+Example().run()
+
 ```
