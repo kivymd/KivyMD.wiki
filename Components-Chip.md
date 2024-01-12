@@ -1,157 +1,56 @@
-![chips.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/chips.gif)
-
 ## Example of using MDChip:
 
 ```python
 from kivy.lang import Builder
 
 from kivymd.app import MDApp
-from kivymd.toast import toast
+from kivymd.uix.chip import MDChip, MDChipLeadingIcon, MDChipText
 
-kv = """
-MDBoxLayout:
-    orientation: "vertical"
-    spacing: dp(10)
-
-    MDToolbar:
-        title: app.title
-        md_bg_color: app.theme_cls.primary_color
-        left_action_items: [["menu", lambda x: x]]
-        background_palette: "Primary"
-
-    ScrollView:
-
-        MDGridLayout:
-            padding: dp(10)
-            spacing: dp(10)
-            cols: 1
-            adaptive_height: True
-
-            MDLabel:
-                text: "Chips with color: "
-
-            MDSeparator:
-
-            MDStackLayout:
-                adaptive_height: True
-                spacing: dp(5)
-
-                MDChip:
-                    text: "Coffee"
-                    color: .4470588235294118, .19607843137254902, 0, 1
-                    icon: "coffee"
-                    callback: app.callback
-
-                MDChip:
-                    text: "Duck"
-                    color: .9215686274509803, 0, 0, 1
-                    icon: "duck"
-                    callback: app.callback
-
-                MDChip:
-                    text: "Earth"
-                    color: .21176470588235294, .09803921568627451, 1, 1
-                    icon: "earth"
-                    callback: app.callback
-
-                MDChip:
-                    text: "Face"
-                    color: .20392156865098, .48235294117606, .43529411764705883, 1
-                    icon: "face"
-                    callback: app.callback
-
-                MDChip:
-                    text: "Facebook"
-                    color: .5607843137254902, .48235294164706, .435294117705883, 1
-                    icon: "facebook"
-                    callback: app.callback
-
-            Widget:
-                size_hint_y: None
-                height: dp(5)
-
-            MDLabel:
-                text: "Chip without icon: "
-
-            MDSeparator:
-
-            MDStackLayout:
-                adaptive_height: True
-                spacing: dp(5)
-
-                MDChip:
-                    text: "Without icon"
-                    icon: ""
-                    callback: app.callback
-
-            Widget:
-                size_hint_y: None
-                height: dp(5)
-
-            MDLabel:
-                text: "Chips with check: "
-
-            MDSeparator:
-
-            MDStackLayout:
-                adaptive_height: True
-                spacing: dp(5)
-
-                MDChip:
-                    text: "Check"
-                    icon: ""
-                    check: True
-                    callback: app.callback
-
-                MDChip:
-                    text: "Check with icon"
-                    icon: "city"
-                    check: True
-                    callback: app.callback
-            Widget:
-                size_hint_y: None
-                height: dp(5)
-
-            MDLabel:
-                text: "Choose chip: "
-
-            MDSeparator:
-
-            MDChooseChip:
-
-                MDChip:
-                    text: "Earth"
-                    icon: "earth"
-                    callback: app.callback
-                    selected_chip_color: .21176470535294, .098039627451, 1, 1
-
-                MDChip:
-                    text: "Face"
-                    icon: "face"
-                    callback: app.callback
-                    selected_chip_color: .21176470535294, .098039627451, 1, 1
-
-                MDChip:
-                    text: "Facebook"
-                    icon: "facebook"
-                    callback: app.callback
-                    selected_chip_color: .21176470535294, .098039627451, 1, 1
-"""
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp, KV
 
 
-class MainApp(MDApp):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.title = "KivyMD Examples - Chip"
-        self.theme_cls.primary_palette = "Red"
-
+class Example(MDApp, CommonApp):
     def build(self):
-        self.root = Builder.load_string(kv)
+        self.theme_cls.primary_palette = "Olive"
+        return Builder.load_string(KV)
 
-    def callback(self, instance, value):
-        toast(value)
+    def on_start(self):
+        for chip_type in ["assist", "input", "suggestion", "filter"]:
+            self.root.ids.widget_box.add_widget(
+                MDChip(
+                    MDChipLeadingIcon(
+                        icon="account",
+                    ),
+                    MDChipText(
+                        text=chip_type.capitalize(),
+                    ),
+                    type=chip_type,
+                )
+            )
+
+        for chip_type in ["assist", "input", "suggestion", "filter"]:
+            self.root.ids.custom_widget_box.add_widget(
+                MDChip(
+                    MDChipLeadingIcon(
+                        icon="account",
+                        theme_icon_color="Custom",
+                        icon_color="brown",
+                        icon_color_disabled="black",
+                    ),
+                    MDChipText(
+                        text=chip_type.capitalize(),
+                        theme_text_color="Custom",
+                        text_color="red",
+                        text_color_disabled="black",
+                    ),
+                    type=chip_type,
+                    theme_line_color="Custom",
+                    line_color="green",
+                    line_color_disabled="black",
+                )
+            )
 
 
-if __name__ == "__main__":
-    MainApp().run()
+Example().run()
 ```
