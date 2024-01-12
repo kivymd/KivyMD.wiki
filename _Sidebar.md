@@ -8,9 +8,7 @@
 
 ### Components
 
-* [Backdrop](Components-Backdrop)
-* [Banner](Components-Banner)
-* [Bottom App Bar](Components-Bottom-App-Bar)
+* [Navigation bar](Components-Navigation-bar)
 * [Bottom Sheet](Components-Bottom-Sheet)
 * [Bottom Navigation](Components-Bottom-Navigation)
 * [Button](Components-Button)
