@@ -38,11 +38,6 @@ Useful links
 * [Decentra-Network](https://github.com/Decentra-Network/Decentra-Network) - This is an open source decentralized application network. In this network, you can develop or use applications in your independent, decentralized application network.
 -------------
 
-### Modules
-
-* [Material App](Modules-Material-App)
-* [Toast](Modules-Toast)
-
 ### Components
 
 * [Navigation bar](Components-Navigation-bar)
