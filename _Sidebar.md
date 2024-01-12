@@ -23,6 +23,7 @@
 * [SmartTile](Components-SmartTile)
 * [Snackbar](Components-Snackbar)
 * [Slider](Components-Slider)
+* [Progress indicator](Components-Progress-indicator)
 * [Floating Action Button Speed Dial](Components-Floating-Action-Button-Speed-Dial)
 * [Tabs](Components-Tabs)
 * [Tooltips](Components-Tooltips)
