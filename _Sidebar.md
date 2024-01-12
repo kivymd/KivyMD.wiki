@@ -18,7 +18,6 @@
 * [DropDownMenu](Components-DropDownMenu)
 * [DropDownItem](Components-DropDownItem)
 * [Expansion Panel](Components-Expansion-Panel)
-  * [Expansion Panel and MDCard](Components-Expansion-Panel-and-MDCard)
 * [File Manager](Components-File-Manager)
 * [List Item with Checkbox](Components-List-Item-with-Checkbox)
 * [Navigation Drawer](Components-Navigation-Drawer)
