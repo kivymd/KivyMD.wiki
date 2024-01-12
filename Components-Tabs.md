@@ -1,66 +1,102 @@
-![tabs.gif](https://github.com/HeaTTheatR/KivyMD-data/raw/master/gallery/kivymddoc/tabs-simple-example.gif)
-
 ## Example of using MDTabs:
 
 ```python
 from kivy.lang import Builder
 
 from kivymd.app import MDApp
-from kivymd.uix.tab import MDTabsBase
-from kivymd.uix.floatlayout import MDFloatLayout
-from kivymd.icon_definitions import md_icons
+from kivymd.uix.label import MDLabel
+from kivymd.uix.tab import (
+    MDTabsItemIcon,
+    MDTabsItemText,
+    MDTabsItem,
+    MDTabsItemSecondary,
+)
 
-KV = '''
-MDBoxLayout:
-    orientation: "vertical"
+# https://github.com/kivymd/KivyMD/blob/master/examples/common_app.py
+from examples.common_app import CommonApp
 
-    MDToolbar:
-        title: "Example Tabs"
-
-    MDTabs:
-        id: tabs
-        on_tab_switch: app.on_tab_switch(*args)
-
-
-<Tab>
+KV = """
+MDScreen:
+    md_bg_color: self.theme_cls.backgroundColor
 
     MDIconButton:
-        id: icon
-        icon: root.icon
-        user_font_size: "48sp"
+        on_release: app.open_menu(self)
+        pos_hint: {"top": .98}
+        x: dp(12)
+        icon: "menu"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        adaptive_size: True
         pos_hint: {"center_x": .5, "center_y": .5}
-'''
+        size_hint_x: .6
+
+        MDTabsPrimary:
+            id: primary_tabs
+            MDDivider:
+    
+            MDTabsCarousel:
+                id: primary_related_content_container
+                size_hint_y: None
+                height: dp(140)
+    
+        MDTabsSecondary:
+            id: secondary_tabs
+            MDDivider:
+    
+            MDTabsCarousel:
+                id: secondary_related_content_container
+                size_hint_y: None
+                height: dp(140)
+"""
 
 
-class Tab(MDFloatLayout, MDTabsBase):
-    '''Class implementing content for a tab.'''
+class Example(MDApp, CommonApp):
+    def on_start(self):
+        for type_tabs in ["primary", "secondary"]:
+            if type_tabs == "primary":
+                tabs = self.root.ids.primary_tabs
+                content_container = (
+                    self.root.ids.primary_related_content_container
+                )
+                item = MDTabsItem
+            else:
+                tabs = self.root.ids.secondary_tabs
+                content_container = (
+                    self.root.ids.secondary_related_content_container
+                )
+                item = MDTabsItemSecondary
 
-
-class Example(MDApp):
-    icons = list(md_icons.keys())[15:30]
+            for tab_icon, tab_name in {
+                "airplane": "Flights",
+                "treasure-chest": "Trips",
+                "compass-outline": "Explore",
+            }.items():
+                tabs.add_widget(
+                    item(
+                        MDTabsItemIcon(
+                            icon=tab_icon,
+                        ),
+                        MDTabsItemText(
+                            text=tab_name,
+                        ),
+                    )
+                )
+                content_container.add_widget(
+                    MDLabel(
+                        text=tab_name,
+                        halign="center",
+                        valign="center",
+                    )
+                )
+                tabs.switch_tab(icon="airplane")
 
     def build(self):
+        self.theme_cls.primary_palette = "Olive"
         return Builder.load_string(KV)
 
-    def on_start(self):
-        for tab_name in self.icons:
-            self.root.ids.tabs.add_widget(Tab(icon=tab_name))
-
-    def on_tab_switch(
-        self, instance_tabs, instance_tab, instance_tab_label, tab_text
-    ):
-        '''
-        Called when switching tabs.
-
-        :type instance_tabs: <kivymd.uix.tab.MDTabs object>;
-        :param instance_tab: <__main__.Tab object>;
-        :param instance_tab_label: <kivymd.uix.tab.MDTabsLabel object>;
-        :param tab_text: text or name icon of tab;
-        '''
-        # get the tab icon.
-        count_icon = instance_tab.icon
-        # print it on shell/bash.
-        print(f"Welcome to {count_icon}' tab'")
+    def disabled_widgets(self):
+        ...
 
 
 Example().run()
