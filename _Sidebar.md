@@ -22,7 +22,7 @@
 * [Navigation Drawer](Components-Navigation-Drawer)
 * [SmartTile](Components-SmartTile)
 * [Snackbar](Components-Snackbar)
-* [Slider and ProgressBar](Components-Slider-and-ProgressBar)
+* [Slider](Components-Slider)
 * [Floating Action Button Speed Dial](Components-Floating-Action-Button-Speed-Dial)
 * [Tabs](Components-Tabs)
 * [Tooltips](Components-Tooltips)
