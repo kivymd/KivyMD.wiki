@@ -8,7 +8,7 @@
 
 ### Components
 
-* [Navigation bar](Components-Bottom-App-Bar)
+* [Navigation bar](Components-Navigation-bar)
 * [Bottom sheet](Components-Bottom-Sheet)
 * [Bottom app bar](Components-Bottom-Navigation)
 * [Button](Components-Button)
